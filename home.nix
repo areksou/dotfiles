@@ -46,6 +46,10 @@
     ".ssh/config".source = ./settings/ssh/config;
     ".tmux.conf".source = ./settings/tmux/tmux.conf;
     ".zshenv".source = ./settings/zsh/zshenv.sh;
+    "Library/Application Support/RetroArch/config" = {
+      recursive = true;
+      source = ./settings/retroarch;
+    };
   };
 
   manual = {

@@ -58,6 +58,10 @@ run = "layout floating"
 if.app-id = "com.libretro.dist.RetroArch"
 run = "layout floating"
 
+[[on-window-detected]]
+if.app-id = 'com.apple.finder'
+run = ['layout floating']
+
 # Reload config using Cmd + Ctrl + -
 [mode.main.binding]
 cmd-ctrl-minus = 'reload-config'
@@ -85,7 +89,7 @@ cmd-1 = [
 cmd-2 = [
   'workspace 2',
   'exec-and-forget open -a "ChatGPT Classic"',
-  'move-node-to-workspace 2'
+  'move-node-to-workspace 2',
 ]
 
 # Finder
@@ -99,14 +103,14 @@ cmd-3 = [
 cmd-4 = [
   'workspace 4',
   'exec-and-forget open -a Music',
-  'move-node-to-workspace 4'
+  'move-node-to-workspace 4',
 ]
 
 # Grayjay
 cmd-5 = [
   'workspace 5',
   'exec-and-forget open -a Grayjay',
-  'move-node-to-workspace 5'
+  'move-node-to-workspace 5',
 ]
 
 # Organize

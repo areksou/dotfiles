@@ -11,7 +11,6 @@
   };
 
   environment.systemPackages = with pkgs; [
-    ghostty-bin
     wget
   ];
 
@@ -30,10 +29,12 @@
     };
     enable = true;
     brews = [
+     "bchunk"
      "mole"
     ];
     casks = [
       "keepassxc"
+      "ungoogled-chromium"
       {
         name = "nikitabobko/tap/aerospace";
         trusted = true;
