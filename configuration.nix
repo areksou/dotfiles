@@ -1,14 +1,16 @@
 { config, pkgs, self, ... }:
 
-{ 
+{
   determinateNix = {
-    # ensure compatibility between nix-darwin and Determinate
+    # Ensure compatibility between nix-darwin and Determinate.
     enable = true;
-    customSettings = {
-      # Set download buffer to 256 MB.
-      download-buffer-size = 268435456;
-    };
   };
+
+  environment.interactiveShellInit = ''
+      if [ -n "$REX_BIN_DIR" ]; then
+        export PATH="$REX_BIN_DIR:$PATH"
+      fi
+    '';
 
   environment.systemPackages = with pkgs; [
     wget
@@ -29,7 +31,6 @@
     };
     enable = true;
     brews = [
-     "bchunk"
      "mole"
     ];
     casks = [
@@ -49,8 +50,10 @@
     extraConfig = ''
       AllowAgentForwarding no
       AllowTcpForwarding no
-      AllowUsers agent
+      AllowUsers gondor@127.0.0.1 gondor@::1 mordor@127.0.0.1 mordor@::1
       KbdInteractiveAuthentication no
+      ListenAddress 127.0.0.1
+      ListenAddress ::1
       PasswordAuthentication no
       PermitRootLogin no
       X11Forwarding no
@@ -146,11 +149,30 @@
   # For backwards compatibility, check the changelog before changing (darwin-rebuild changelog)
   system.stateVersion = 7;
 
+  # Declare users managed by nix.
+  users.knownUsers = [ "gondor" "mordor" ];
+
   users.users.alexandre = {
     home = "/Users/alexandre";
   };
 
-  users.users.agent = {
-    home = "/Users/agent";
+  users.users.gondor = {
+    uid = 601;
+    gid = 20; # macOS's default "staff" group
+    description = "Gondor";  
+    home = "/Users/gondor";
+    createHome = true;
+    shell = "/bin/zsh";
+    isHidden = true;
+  };
+
+  users.users.mordor = {
+    uid = 602;
+    gid = 20;
+    description = "Mordor";
+    home = "/Users/mordor";
+    createHome = true;
+    shell = "/bin/zsh";
+    isHidden = true;
   };
 }

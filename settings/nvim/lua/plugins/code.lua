@@ -23,6 +23,7 @@ return {
         "cpp",
         "dockerfile",
         "json",
+        "lua",
         "nix",
         "odin",
         "python",

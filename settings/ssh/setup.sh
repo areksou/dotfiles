@@ -3,9 +3,9 @@
 
 while true; do
     echo
-    echo "=== SSH & Agent User Setup ==="
+    echo "====== SSH Setup ======"
     echo "1) Generate SSH Key"
-    echo "2) Create Unprivileged User"
+    echo "2) Authorize SSH Key"
     echo "q) Quit"
     echo
 
@@ -13,32 +13,42 @@ while true; do
 
     case "${CHOICE}" in
         1)
-            read -rp "SSH key name: " KEY_NAME
-            ssh-keygen -t ed25519 \
-              -f "~/.ssh/id_${KEY_NAME}" \
-              -C "${KEY_NAME}@macos"
-            ;;
-        2)
-            read -rp "User name: " USERNAME
+            read -rp "Username: " USERNAME
+            read -rp "SSH Key: " SSH_KEY
 
-            # First, make the home directory not readable by others
+            # Make the main user's home directory not readable by others
             chmod 700 ${HOME}
 
-            # Create the new agent user
-            sudo sysadminctl -addUser ${USERNAME} \
-              -fullName ${USERNAME} \
-              -password -
+            # Define home directory
+            USER_HOME="/Users/${USERNAME}"
+            sudo mkdir -p "${USER_HOME}/.ssh"
 
-            # Define agent home directory
-            USER_HOME = "/Users/${USERNAME}"
-            sudo mkdir "${USER_HOME}/.ssh"
+            # Generate the new SSH key
+            sudo ssh-keygen -t ed25519 \
+              -f "/${USER_HOME}/.ssh/${SSH_KEY}" \
+              -C "${USERNAME}@macos"
 
-            # Copy the new user ssh key to its home directory
-            sudo cp "${HOME}/.ssh/id_agent.pub" \
+            # Adjust permissions
+            sudo chown -R "${USERNAME}" "${USER_HOME}/.ssh"
+            sudo chmod 700 "${USER_HOME}/.ssh"
+            ;;
+        2)
+            read -rp "Username: " USERNAME
+            read -rp "SSH Key: " SSH_KEY
+
+            # Make the main user's home directory not readable by others
+            chmod 700 ${HOME}
+
+            # Define home directory
+            USER_HOME="/Users/${USERNAME}"
+            sudo mkdir -p "${USER_HOME}/.ssh"
+
+            # Add the SSH public key to the user's authorized keys list
+            sudo cp "${HOME}/.ssh/${SSH_KEY}.pub" \
                 "${USER_HOME}/.ssh/authorized_keys"
 
             # Adjust permissions
-            sudo chown -R agent "${USER_HOME}/.ssh"
+            sudo chown -R "${USERNAME}" "${USER_HOME}/.ssh"
             sudo chmod 700 "${USER_HOME}/.ssh"
             ;;
         q|Q)

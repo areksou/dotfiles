@@ -1,14 +1,15 @@
-{ config, inputs, pkgs, ... }:
+{ inputs, pkgs, ... }:
 
 {
   imports = [
-    ./settings/extra/neovim.nix
-    ./settings/extra/zsh.nix
+    ./settings/rex/gondor.nix
+    ./settings/ssh/gondor.nix
+    ./settings/zsh/gondor.nix
   ];
 
-  home.username = "agent";
-  home.homeDirectory = "/Users/agent";
-  home.stateVersion = "26.05";
+  home.username = "gondor";
+  home.homeDirectory = "/Users/gondor";
+  home.stateVersion = "26.11";
   home.packages = with pkgs; [
     # Basic Dependencies
     fd
@@ -18,11 +19,15 @@
     tree-sitter
 
     # Common Utilities
+    dos2unix
+    ipcalc
     jq
     starship
+    tree
     yq
 
-    # Container Tools
+    # Containers & Virtualization
+    lima-full
     colima
     docker-buildx
     docker-client
@@ -31,24 +36,27 @@
     # Extensions & Plug-ins
     zsh-autosuggestions
     zsh-vi-mode
-
-    # Work Specific
-    actionlint
-    # cursor-cli # old
-    gh
-    google-cloud-sdk
-    tenv
   ];
 
   home.file = {
     ".hushlogin" = { text = ""; };
-    ".zshenv".source = ./settings/zsh/zshenv.sh;
   };
 
   manual = {
     manpages.enable = false;
     html.enable = false;
     json.enable = false;
+  };
+
+  programs.direnv = {
+    enable = true;
+    nix-direnv.enable = true;
+
+    config = {
+      global = {
+        warn_timeout = "30s";
+      };
+    };
   };
 
   programs.neovim = {

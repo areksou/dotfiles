@@ -40,8 +40,9 @@
           home-manager.extraSpecialArgs = {
             inherit inputs;
           };
-          home-manager.users.alexandre = import ./home.nix;
-          home-manager.users.agent = import ./agent.nix;
+          home-manager.users.alexandre = import ./areksou.nix;
+          home-manager.users.gondor = import ./gondor.nix;
+          home-manager.users.mordor = import ./mordor.nix;
         }
       ];
     };

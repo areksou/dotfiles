@@ -1,7 +1,24 @@
 { pkgs, ... }:
 
 {
+  home.file = {
+    ".zshenv".text = ''
+      export ZDOTDIR="$HOME/.config/zsh"
+    '';
+  };
+
   xdg.configFile = {
+    "zsh/.zprofile".text = ''
+      # Environment variables
+      export CLICOLOR=1
+      # export DOCKER_DEFAULT_PLATFORM=linux/amd64
+      export EDITOR="nvim"
+      export GIT_CONFIG_GLOBAL="''${HOME}/.config/git/.gitconfig"
+      export VISUAL="nvim"
+      export XDG_CONFIG_HOME="''${HOME}/.config"
+      export PATH="''${HOME}/.local/bin:''${PATH}"
+    '';
+
     "zsh/.zshrc".text = ''
       # Only run in interactive shells
       [[ -o interactive ]] || return
@@ -27,28 +44,11 @@
       HISTSIZE=1000
       SAVEHIST=1000
       
-      # Environment variables
-      export CLICOLOR=1
-      export DOCKER_DEFAULT_PLATFORM=linux/amd64
-      export EDITOR="nvim"
-      export GIT_CONFIG_GLOBAL="''${HOME}/.config/git/.gitconfig"
-      export VISUAL="nvim"
-      export XDG_CONFIG_HOME="''${HOME}/.config"
-      export PATH="''${HOME}/.local/bin:''${PATH}"
-      
       # Aliases
       alias cleanup='rm ~/.zsh_history && history -p && touch ~/.zsh_history && exit'
       
-      # Keychain configuration
-      KEYCHAIN="''${HOME}/Library/Keychains/login.keychain-db"
-      
-      if ! security show-keychain-info "''${KEYCHAIN}" >/dev/null 2>&1; then
-        echo "Unlocking agent keychain..."
-        security unlock-keychain "''${KEYCHAIN}"
-      fi
-      
       # Starship
-      if [[ -z ''${STARSHIP_SHELL-} ]]; then
+      if [[ -z "''${STARSHIP_SHELL-}" ]]; then
         eval "$(starship init zsh)"
       fi
     '';
@@ -62,7 +62,7 @@
       # zsh-vi-mode configuration
       function zvm_config() {
         ZVM_VI_EDITOR=nvim
-        ZVM_TERM=xterm-ghostty
+        ZVM_TERM=xterm-rex
         ZVM_CURSOR_STYLE_ENABLED=true
         ZVM_NORMAL_MODE_CURSOR=$ZVM_CURSOR_BLOCK
         ZVM_INSERT_MODE_CURSOR=$ZVM_CURSOR_BEAM
@@ -74,6 +74,7 @@
       }
 
       source ${pkgs.zsh-vi-mode}/share/zsh-vi-mode/zsh-vi-mode.plugin.zsh
+      eval "$(direnv hook zsh)"
     '';
   };
 }
