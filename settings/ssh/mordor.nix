@@ -1,6 +1,8 @@
 {
   home.file = {
     ".ssh/config".text = ''
+      Include "/Users/gondor/.config/rex/ssh_config"
+
       # Global
       Host *
         AddKeysToAgent yes

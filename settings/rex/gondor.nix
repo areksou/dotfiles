@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   home.file = {
@@ -6,16 +6,44 @@
       config.lib.file.mkOutOfStoreSymlink
         "/Applications/Rex.app/Contents/Helpers/Rex Server.rex/Contents/MacOS/rex";
 
-    ".gemini/antigravity-cli/skills/rex/SKILL.md".text = ''
-      ---
-      name: rex
-      description: Control Rex terminal sessions, tabs, splits, and panes when running inside a Rex terminal (when REX_BLOCK or REX_SERVER is set).
-      ---
-      # Rex Terminal Integration
-    
-      Before running Rex commands for the first time in a session:
-      1. Run `rex whoami` to see the current session, window, and block IDs.
-      2. Run `rex skill show` to read the up-to-date Rex CLI guide for this version of Rex, and follow it for opening tabs (`rex run`), splitting panes (`rex split`), waiting on commands (`rex wait`), sending input (`rex send`), and reading output (`rex capture`).
-    '';
+    ".local/bin/rex-agy-session-start" = {
+      executable = true;
+      text = ''
+        #!/usr/bin/env bash
+        set -euo pipefail
+
+        # Drain stdin payload from agy
+        cat >/dev/null
+
+        # Outside a Rex terminal, do nothing
+        if [[ -z "''${REX_BLOCK:-}''${REX_SESSION:-}" ]]; then
+          printf '{}\n'
+          exit 0
+        fi
+
+        REX_BIN="''${REX_BIN_DIR:+$REX_BIN_DIR/rex}"
+        if [[ -z "$REX_BIN" || ! -x "$REX_BIN" ]]; then
+          REX_BIN="$HOME/.local/bin/rex"
+        fi
+
+        # Prefer Rex's own session-start prompt if available; fall back to rex whoami
+        ctx="$("$REX_BIN" __internal session-start 2>/dev/null || "$REX_BIN" whoami 2>/dev/null || true)"
+        if [[ -z "$ctx" ]]; then
+          printf '{}\n'
+          exit 0
+        fi
+
+        ${pkgs.jq}/bin/jq -n --arg msg "$ctx" '{
+          injectSteps: [
+            {
+              systemMessage: {
+                systemMessage: $msg
+              }
+            }
+          ]
+        }'
+      '';
+    };
+
   };
 }

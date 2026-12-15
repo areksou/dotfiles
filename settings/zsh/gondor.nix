@@ -11,12 +11,13 @@
     "zsh/.zprofile".text = ''
       # Environment variables
       export CLICOLOR=1
-      # export DOCKER_DEFAULT_PLATFORM=linux/amd64
+      export DOCKER_DEFAULT_PLATFORM=linux/arm64
+      export DOCKER_HOST="unix://''${XDG_CONFIG_HOME}/colima/default/docker.sock"
       export EDITOR="nvim"
       export GIT_CONFIG_GLOBAL="''${HOME}/.config/git/.gitconfig"
       export VISUAL="nvim"
-      export XDG_CONFIG_HOME="''${HOME}/.config"
       export PATH="''${HOME}/.local/bin:''${PATH}"
+      export XDG_CONFIG_HOME="''${HOME}/.config"
     '';
 
     "zsh/.zshrc".text = ''

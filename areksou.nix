@@ -11,9 +11,6 @@
   home.homeDirectory = "/Users/alexandre";
   home.stateVersion = "26.11";
   home.packages = with pkgs; [
-    # Applications
-    tmux
-
     # Basic Dependencies
     fd
     fzf
@@ -25,15 +22,17 @@
     dos2unix
     ipcalc
     jq
+    shellcheck
     starship
     tree
     yq
 
     # Extensions & Plug-ins
-    shellcheck
-    shfmt
     zsh-autosuggestions
     zsh-vi-mode
+
+    # Formatting & Coding
+    shfmt
   ];
 
   home.file = {

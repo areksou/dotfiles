@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./settings/llm/gondor.nix
     ./settings/rex/gondor.nix
     ./settings/ssh/gondor.nix
     ./settings/zsh/gondor.nix
@@ -22,6 +23,7 @@
     dos2unix
     ipcalc
     jq
+    shellcheck
     starship
     tree
     yq
@@ -31,14 +33,30 @@
     colima
     docker-buildx
     docker-client
+    docker-compose
     docker-credential-helpers
 
     # Extensions & Plug-ins
     zsh-autosuggestions
     zsh-vi-mode
+
+    # Formatting & Coding
+    shfmt
+
+    # Reliability Engineering
+    postgresql
+    socat
+    sysbench
+    watch
   ];
 
   home.file = {
+    ".docker/config.json".text = builtins.toJSON {
+      cliPluginsExtraDirs = [
+        "${pkgs.docker-compose}/libexec/docker/cli-plugins"
+        "${pkgs.docker-buildx}/libexec/docker/cli-plugins"
+      ];
+    };
     ".hushlogin" = { text = ""; };
   };
 
