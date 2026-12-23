@@ -1,12 +1,14 @@
 format = """
-[](#000000)\
+[](#003893)\
 $username\
-[](bg:#404040 fg:#000000)\
+[](bg:#000000 fg:#003893)\
 $directory\
-[](bg:#808080 fg:#404040)\
+[](bg:#6d6d6d fg:#000000)\
 $git_branch\
+$git_commit\
+[](bg:#b8b8b8 fg:#6d6d6d)\
 $git_status\
-[ ](fg:#808080)\
+[ ](fg:#b8b8b8)\
 $aws\
 $docker_context\
 $nix_shell\
@@ -34,7 +36,7 @@ error_symbol = "[x](bold #000000)"
 vimcmd_symbol = "[_](bold #000000)"
 
 [directory]
-style = "bg:#404040 fg:#f0f0f0"
+style = "bg:#000000 fg:#f0f0f0"
 format = "[ $path ]($style)"
 truncation_length = 3
 truncation_symbol = "…/"
@@ -48,13 +50,19 @@ symbol = " "
 symbol = " "
 
 [git_branch]
+always_show_remote = true
+format = '[[ $symbol $branch ](bg:#6d6d6d fg:#f0f0f0)]($style)'
+style = "bg:#6d6d6d"
 symbol = " "
-style = "bg:#808080"
-format = '[[ $symbol $branch ](bg:#808080 fg:#f0f0f0)]($style)'
+
+[git_commit]
+style = "bg:#6d6d6d"
+format = '[[(\($hash$tag\) )](bg:#6d6d6d fg:#f0f0f0)]($style)'
+only_detached = false
 
 [git_status]
-style = "fg:#808080"
-format = '[[( $all_status$ahead_behind )](bg:#808080 fg:#f0f0f0)]($style)'
+style = "fg:#80800"
+format = '[[( $all_status$ahead_behind )](bg:#b8b8b8 fg:#000000)]($style)'
 
 [golang]
 style = "fg:#000000"
@@ -93,5 +101,5 @@ style = "fg:#000000"
 [username]
 format = '[ $user ]($style)'
 show_always = true
-style_root = "bg:#000000 fg:#f0f0f0"
-style_user = "bg:#000000 fg:#f0f0f0"
+style_root = "bg:#003893 fg:#f0f0f0"
+style_user = "bg:#003893 fg:#f0f0f0"

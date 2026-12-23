@@ -6,7 +6,7 @@ return {
     priority = 1000, -- makes sure it's loaded before everything else
     config = function()
       vim.o.background = "light"
-      require("themes.colorscheme.grayscale-light")
+      require("themes.colorscheme.primary-light")
     end,
   },
   { -- Statusline
